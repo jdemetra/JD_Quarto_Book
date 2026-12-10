@@ -347,13 +347,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./P_Methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Methods</span></a>
+            <a href="./P-Output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output description</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./O-X13-ARIMA-Output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output from X13-Arima</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./P_Methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methods</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./M-spectral-analysis.html" class="sidebar-item-text sidebar-link">
@@ -891,15 +908,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="sa-pre-t-mode">Decomposition Scheme</h3>
 <section id="parameters" class="level4">
 <h4 class="anchored" data-anchor-id="parameters">Parameters</h4>
-<section id="transformation" class="level5">
-<h5 class="anchored" data-anchor-id="transformation">Transformation</h5>
+<section id="sa-pre-t-transform" class="level5">
+<h5 class="anchored" data-anchor-id="sa-pre-t-transform">Transformation</h5>
 <p>A test is performed to choose between an additive decomposition (no transformation, the series is modelled in its original scale) and a multiplicative decomposition (the series is log-transformed, it is modelled on a logarithmic scale).</p>
 <p><strong>Function</strong></p>
 <p>Specifies the transformation applied to the series:</p>
 <ul>
-<li><p><em>None</em>: no transformation.</p></li>
-<li><p><em>Log</em>: logarithmic transformation.</p></li>
-<li><p><em>Auto</em>: automatically selects between level and log specifications using an algorithm-specific procedure.</p></li>
+<li><p><em>None:</em> no transformation.</p></li>
+<li><p><em>Log:</em> logarithmic transformation.</p></li>
+<li><p><em>Auto:</em> automatically selects between level and log specifications using an algorithm-specific procedure.</p></li>
 </ul>
 <p>The default is <code>Auto</code> that enable automatic selection.</p>
 <p><strong>AIC difference</strong></p>
@@ -908,18 +925,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Adjustment</strong></p>
 <p>Specifies the <strong>proportional adjustment</strong> applied for calendar-period length effects when <code>Function = Log</code>:</p>
 <ul>
-<li><p><em>None</em>: no adjustment.</p></li>
-<li><p><em>LeapYear</em>: adjusts for the leap-year effect in monthly or quarterly data.</p></li>
-<li><p><em>LengthOfPeriod</em>: adjusts for the length of the month or quarter.</p></li>
+<li><p><em>None:</em> no adjustment.</p></li>
+<li><p><em>LeapYear:</em> adjusts for the leap-year effect in monthly or quarterly data.</p></li>
+<li><p><em>LengthOfPeriod:</em> adjusts for the length of the month or quarter.</p></li>
 </ul>
 <p>The default is <code>None</code>.</p>
 <p><strong>Set in GUI</strong></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="All_images/SA_REGA_transfo.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Model span setting</figcaption>
-</figure>
-</div>
+<p><img src="All_images/SA_REGA_transfo.png" class="img-fluid" alt="Model span setting"> <img src="All_images/Transformation_adjust.jpg" class="img-fluid" alt="Model span setting"></p>
 <p><strong>Set in R</strong></p>
 <p>X-13</p>
 <div class="cell">
@@ -955,39 +967,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <section id="available-options" class="level4">
 <h4 class="anchored" data-anchor-id="available-options">Available Options</h4>
-<section id="trading-days-and-working" class="level5">
-<h5 class="anchored" data-anchor-id="trading-days-and-working">Trading days and working</h5>
-<p>“Trading Days” has two meanings: general calendar correction process (here without easter effect) and one of the options of this correction (see below)</p>
-<pre><code>-    "None": no correction for trading days and working days effects
-
--    "Default": JDemetra+ built in regressors (working days or trading days)
-
--    "Holidays": same as above but taking into account a national calendar, available only in GUI, R interface requires direct use of pre-built regressors 
-
--    "UserDefined": user-defined trading days regressors (see below)
-
--    (if NONE) indicating the day of the month when inventories and other stock are reported (to denote the last day of the month, set the variable to 31). </code></pre>
+<section id="trading-days-and-working-days" class="level5">
+<h5 class="anchored" data-anchor-id="trading-days-and-working-days">Trading days and working days</h5>
+<p><strong>Options</strong> parameter determines how calendar regressors are defined:</p>
+<ul>
+<li><p><em>None:</em> no built-in trading-day or working-day regressors are included.</p></li>
+<li><p><em>Default:</em> uses the built-in regressors (working days, or trading days) based on the default calendar, without country-specific holidays.</p></li>
+<li><p><em>Holidays:</em> same as above but taking into account a national calendar using country-specific holidays, available only in GUI, R interface requires direct use of pre-built regressors.</p></li>
+<li><p><em>UserDefined:</em> user-defined trading days regressors (see below)</p></li>
+<li><p>(if NONE) indicating the day of the month when inventories and other stock are reported (to denote the last day of the month, set the variable to 31).</p></li>
+</ul>
+<p>When <em>Default</em> or <em>Holidays</em> is selected, the <strong>td</strong> parameter specifies the type of regressors, such as TradingDays or WorkingDays, where supported. See more <a href="./A-calendar-correction.html">here</a>.</p>
+<p>The *test** parameter controls whether the regressors are tested for inclusion in the model based on the AICC:</p>
+<ul>
+<li><p><em>Add:</em> the regressors are initially excluded and may be added following the test.</p></li>
+<li><p><em>Remove:</em> the regressors are initially included and may be removed following the test.</p></li>
+<li><p><em>None:</em> no pre-test is performed.</p></li>
+</ul>
 </section>
 <section id="leap-year-effect" class="level5">
 <h5 class="anchored" data-anchor-id="leap-year-effect">Leap Year effect</h5>
+<p>Calendar-period length effects can be handled either through pre-adjustment or through regression variables in the model. These approaches should not be confused.</p>
 <p><strong>Autoadjust</strong></p>
-<p>If enabled, the program corrects automatically for the leap year effect. When this option is available, modifications to this variable are taken into account only when <code>transform.function</code> is set to <code>"Auto"</code>. ***</p>
-<p><strong>Leapyear</strong></p>
-<p>We can specify whether or not to include the leap-year effect regressor in the model:</p>
+<p>When enabled, the program automatically handles the leap-year effect through pre-adjustment. This option is relevant when transform.function is set to ‘Auto’. See <a href="A-SA-Pre-Treatment.qmd#sa-pre-t-transform">Transformation</a> for details.</p>
+<p><strong>Regression-based adjustment</strong></p>
+<p>Specifies the length-of-period effect to be modelled through regression:</p>
 <ul>
-<li><p>“LeapYear”: leap year effect is either tested or included.</p></li>
-<li><p>“LengthOfPeriod”: the correction for the length of months or the length of quarters is either tested or included.</p></li>
-<li><p>“None” = no effect included.</p></li>
+<li><p><em>LeapYear:</em> includes a leap-year effect regressor.</p></li>
+<li><p><em>LengthOfPeriod:</em> includes a regressor for the length of the month or quarter.</p></li>
+<li><p><em>None:</em> = no length-of-period regressor is included.</p></li>
 </ul>
-<p>The leap-year effect can be pre-specified in the model only if:</p>
-<ul>
-<li>the input series hasn’t been pre-adjusted (transform.adjust set to “None”) and if the automatic correction for the leap-year effect isn’t selected (tradingdays.autoadjust set to FALSE, not checked).</li>
-</ul>
+<p>A regression-based length-of-period effect should not be specified simultaneously with an automatic proportional adjustment for the same effect. The leap-year effect can be pre-specified in the model only if the input series hasn’t been pre-adjusted (transform.adjust set to “None”) and if the automatic correction for the leap-year effect isn’t selected (tradingdays.autoadjust set to FALSE, not checked). See more in <a href="A-SA-Pre-Treatment.qmd#sa-pre-t-transform">Transformation</a>.</p>
 </section>
-</section>
-<section id="test" class="level4">
-<h4 class="anchored" data-anchor-id="test">Test</h4>
-<p><strong>Test</strong>: defines the pre-tests for the significance of the trading day regression variables based on the AICC statistics: “Add” = the trading day variables are not included in the initial regression model but can be added to the Reg-ARIMA model after the test; “Remove” = the trading day variables belong to the initial regression model but can be removed from the Reg-ARIMA model after the test; “None” = the trading day variables are not pre-tested and are included in the model.</p>
 <section id="easter" class="level5">
 <h5 class="anchored" data-anchor-id="easter">Easter</h5>
 <p>Easter.enabled a logical. If TRUE, the program considers the Easter effect in the model.</p>
@@ -1044,17 +1055,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="setting-calendar-correction-in-r">Setting Calendar correction in R</h4>
 <p>In version 2</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter choice NA=...</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tradingdays.option <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"TradingDays"</span>, <span class="st">"WorkingDays"</span>, <span class="st">"UserDefined"</span>, <span class="st">"None"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>tradingdays.autoadjust <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>tradingdays.leapyear <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"LeapYear"</span>, <span class="st">"LengthOfPeriod"</span>, <span class="st">"None"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>tradingdays.stocktd <span class="ot">&lt;-</span> <span class="cn">NA_integer_</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>tradingdays.test <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"Remove"</span>, <span class="st">"Add"</span>, <span class="st">"None"</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>easter.enabled <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>easter.julian <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>easter.duration <span class="ot">&lt;-</span> <span class="cn">NA_integer_</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>easter.test <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"Add"</span>, <span class="st">"Remove"</span>, <span class="st">"None"</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># example</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter choice NA=...</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tradingdays.option <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"TradingDays"</span>, <span class="st">"WorkingDays"</span>, <span class="st">"UserDefined"</span>, <span class="st">"None"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>tradingdays.autoadjust <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>tradingdays.leapyear <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"LeapYear"</span>, <span class="st">"LengthOfPeriod"</span>, <span class="st">"None"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>tradingdays.stocktd <span class="ot">&lt;-</span> <span class="cn">NA_integer_</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>tradingdays.test <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"Remove"</span>, <span class="st">"Add"</span>, <span class="st">"None"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>easter.enabled <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>easter.julian <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>easter.duration <span class="ot">&lt;-</span> <span class="cn">NA_integer_</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>easter.test <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA_character_</span>, <span class="st">"Add"</span>, <span class="st">"Remove"</span>, <span class="st">"None"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># example</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>In version 3 (Under construction)</p>
 </section>
@@ -1083,15 +1094,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h5 class="anchored" data-anchor-id="adding-regressors-in-r">Adding Regressors in R</h5>
 <p>“UserDefined” = user-defined trading days regressors (regressors must be defined by the usrdef.var argument with usrdef.varType set to “Calendar” and usrdef.varEnabled = TRUE).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># example</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>spec_4 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">tradingdays.option =</span> <span class="st">"UserDefined"</span>,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">tradingdays.test =</span> <span class="st">"None"</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.varEnabled =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.varType =</span> <span class="st">"Calendar"</span>,</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.var =</span> reg3</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>) <span class="co"># set of regressors in TS format</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># example</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>spec_4 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">tradingdays.option =</span> <span class="st">"UserDefined"</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">tradingdays.test =</span> <span class="st">"None"</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.varEnabled =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.varType =</span> <span class="st">"Calendar"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">usrdef.var =</span> reg3</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>) <span class="co"># set of regressors in TS format</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </section>
@@ -1505,20 +1516,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Setting in R</strong> (first template, then worked example) X-13-ARIMA template in version 2</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>spec_2 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.enabled =</span> <span class="cn">NA</span>,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.acceptdefault =</span> <span class="cn">NA</span>,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.cancel =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ub1 =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ub2 =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.mixed =</span> <span class="cn">NA</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.balanced =</span> <span class="cn">NA</span>,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.armalimit =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.reducecv =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ljungboxlimit =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ubfinal =</span> <span class="cn">NA_integer_</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>spec_2 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.enabled =</span> <span class="cn">NA</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.acceptdefault =</span> <span class="cn">NA</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.cancel =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ub1 =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ub2 =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.mixed =</span> <span class="cn">NA</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.balanced =</span> <span class="cn">NA</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.armalimit =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.reducecv =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ljungboxlimit =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.ubfinal =</span> <span class="cn">NA_integer_</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>add worked example in version 2</p>
 <p>in version 3</p>
@@ -1554,21 +1565,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Setting in R</strong></p>
 <p>X-13-ARIMA template in version 2</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>spec_2 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.enabled =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.mu =</span> <span class="cn">NA</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.p =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.d =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.q =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bp =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bd =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bq =</span> <span class="cn">NA_integer_</span>,</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coefEnabled =</span> <span class="cn">NA</span>,</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coef =</span> <span class="cn">NA</span>,</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coefType =</span> <span class="cn">NA</span>,</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fcst.horizon =</span> <span class="cn">NA_integer_</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>spec_2 <span class="ot">&lt;-</span> <span class="fu">x13_spec</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">spec =</span> spec_1,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">automdl.enabled =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.mu =</span> <span class="cn">NA</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.p =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.d =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.q =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bp =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bd =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.bq =</span> <span class="cn">NA_integer_</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coefEnabled =</span> <span class="cn">NA</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coef =</span> <span class="cn">NA</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">arima.coefType =</span> <span class="cn">NA</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">fcst.horizon =</span> <span class="cn">NA_integer_</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>in version 3</p>
 </section>
