@@ -4,22 +4,21 @@ editor:
     wrap: 72
 ---
 
-# Benchmarking and Temporal Disagreggation {#a-bench .unnumbered} 
 
+# Temporal Disagreggation and Benchmarking {#a-bench .unnumbered}
+ 
 ## In this chapter
-
+ 
 The sections below provide guidance on how to implement algorithms on:
-
--   [Benchmarking seasonally adjusted data](#a-bench-sa): in [GUI](#a-bench-sa-gui) and [R](#a-bench-sa-r) ,
-
--   [Benchmarking with different frequencies](#a-bench-high-low) : in [GUI](#a-bench-td-plugin) and [R](#a-bench-high-low-r) , 
-
--   [Reconciliation and multivariate temporal disaggregation](#a-bench-multi): in [R](#a-bench-multi-r) ,
-
+ 
 -   [Temporal Disaggregation and Interpolation](#a-bench-tempd): in [GUI](#a-bench-tempd-gui) and [R](#a-bench-tempd-r) ,
-
+ 
+-   [Benchmarking](#a-bench-high-low) : in [GUI](#a-bench-td-plugin) and [R](#a-bench-high-low-r) ,
+ 
+-   [Reconciliation and multivariate temporal disaggregation](#a-bench-multi): in [R](#a-bench-multi-r) ,
+ 
 -   [Calendarization](#a-calendarization): in [R](#a-calendarization-r) ,
-
+ 
 using the [GUI](#t-gui-overview) with a [plug-in](#t-plug-ins) or
 [rjd3bench package](#t-r-packs) package.
 
@@ -27,6 +26,11 @@ using the [GUI](#t-gui-overview) with a [plug-in](#t-plug-ins) or
 
 | METHODS                                   | In GUI | In R |
 |:------------------------------------------|--------|------|
+| **TEMPORAL DISAGGREGATION and INTERPOLATION**              |        |      |
+| Regression Models*                       | ✔      | ✔    |
+| Reverse regression                       | ✖      | ✔    |
+| ADL (Autoregressive Distributed Lag)     | ✖      | ✔    |
+| Model-based Denton                       | ✔      | ✔    |
 | **BENCHMARKING**                         |        |      |
 | Denton                                   | ✔      | ✔    |
 | Cholette                                 | ✔      | ✔    |
@@ -35,11 +39,6 @@ using the [GUI](#t-gui-overview) with a [plug-in](#t-plug-ins) or
 | **RECONCILIATION AND MULTIVARIATE TEMPORAL DISAGGREGATION** |        |      |
 | Cholette Multivariate                   | ✖      | ✔    |
 | Chow-Lin and Fernandez Multivariate                   | ✖      | ✔    |
-| **TEMPORAL DISAGGREGATION and INTERPOLATION**              |        |      |
-| Regression Models*                       | ✔      | ✔    |
-| Reverse regression                       | ✖      | ✔    |
-| ADL (Autoregressive Distributed Lag)     | ✖      | ✔    |
-| Model-based Denton                       | ✔      | ✔    |
 | **CALENDARIZATION**                      |        |      |
 | Calendarization                          | ✖      | ✔    |
 
@@ -50,375 +49,6 @@ using the [GUI](#t-gui-overview) with a [plug-in](#t-plug-ins) or
 -   Rw: Fernandez,
 
 -   RwAr1: Litterman.
-
-
-## Benchmarking seasonally adjusted data {#a-bench-sa}
-
-The goal here is to enforce identical annual totals on the seasonally
-adjusted series as on the raw or calendar adjusted series.
-
-### Using the GUI (version 3.x) {#a-bench-sa-gui}
-
-When running a seasonal adjustment process with the pre-defined 
-specifications the benchmarking functionality
-is not applied by default following the *ESS Guidelines on Seasonal
-Adjustment* (2024) recommendations. It means that once the user has
-seasonally adjusted the series with a pre-defined specification the
-*Benchmarking* node is empty. To execute benchmarking click on the
-*Specifications* button and activate the checkbox in the
-*Benchmarking* section.
-
-![**Benchmarking option -- a default view**](All_images/UDimage1.png)
-
-Four parameters can be set here. *Target* specifies the target
-variable for the benchmarking procedure. It can be either the
-*Original* (the raw time series) or the *Calendar Adjusted* (the
-time series adjusted for calendar effects). *Use forecasts* indicates if 
-the forecasts of the seasonally adjusted series and of the target variable 
-(target) are used in the benchmarking computation so that the benchmarking 
-constrain is also applied to the forecasting period. *Rho* is a value of the
-AR(1) parameter (set between 0 and 1). By default it is set to 1.
-Finally, *Lambda* is a parameter that relates to the weights in the
-regression equation. It is typically equal to 0 (for an additive
-decomposition), 0.5 (for a proportional decomposition) or 1 (for a
-multiplicative decomposition). The default value is 1.
-
-To launch the benchmarking procedure click on the **Apply** button.
-The results are displayed in four panels. The top-left one compares
-the seasonally adjusted series with the
-benchmarked seasonally adjusted series. The
-bottom-left panel highlights the differences between these two
-results. The outcomes are also presented in a table in the top-right
-panel. The relevant statistics concerning relative differences are
-presented in the bottom-right panel.
-
-![**The results of the benchmarking procedure**](All_images/UDimage2.png)
-
-Both pictures and the table can be copied the usual way. 
-
-![**Options for benchmarking results**](All_images/UDimage3.png)
-
-To export the result of the benchmarking procedure
-(*benchmarking.result*) and the target data (*benchmarking.target*)
-one needs to execute the seasonal adjustment with benchmarking.
-
-![**The *SAProcessing* menu**](All_images/UG_SSA_image28.png)
-
-Expand the "+" menu and choose an appropriate data format (here
-Excel has been chosen). It is possible to save the results in `.txt`,
-`.xls`, `.csv`, and `.csv` matrix formats. Note that the available content
-of the output depends on the output type.
-    <!-- link to add ? -->
-
-![**Exporting data to an Excel file**](All_images/UG_SSA_image29.png)
-
-Chose the output items that refer to the results from the
-benchmarking procedure, move them to the window on the right and
-click **OK**.
-
-![**Exporting the results of the benchmarking procedure**](All_images/UDimage4.png)
-
-### In R with `rjd3x13` and `rjd3tramoseats` {#a-bench-sa-r}
-
-When performing seasonal adjustment with `rjd3x13` and `rjd3tramoseats`,
-the current (or default) specification has to be customized using the
-function `rjd3toolkit::set_benchmarking` documented on this [GitHub
-page](https://rjdverse.github.io/rjd3toolkit/reference/set_benchmarking.html).
-
-```{r, echo=TRUE, eval=FALSE}
-init_spec <- rjd3x13::x13_spec("rsa5c")
-new_spec <- set_benchmarking(
-    x = init_spec,
-    enabled = NA,
-    target = c(NA, "CalendarAdjusted", "Original"),
-    rho = NA,
-    lambda = NA,
-    forecast = NA,
-    bias = c("None", "Additive", "Multiplicative")
-)
-```
-
-More information on R packages for JDemetra+ and installation procedures
-is provided in [this chapter](#t-r-packs).
-
-## Benchmarking with different frequencies {#a-bench-high-low}
-
-These methods provide a high-frequency series (input series) modified so
-that it fulfils a linear relationship, with another series of low
-frequency (benchmark), both series measure the same target variable. An
-example of the relation to be fulfilled could be that the low frequency
-series (quarterly frequency) coincides with the quarterly sum of the
-high frequency series (monthly frequency).
-
-The benchmarking methods available in the benchmarking and temporal
-disaggregation plug-in and in R are: Denton, Cholette, Cubic Splines, and GRP. 
-
-### Using the plug-in for GUI (version 3.x) {#a-bench-td-plugin} 
-
-Download the plug-in for GUI as explained [here](#t-plug-ins-bench) and
-install it as detailed [here](#t-plug-ins-inst).
-
-Once the plugin is installed, two more options appear in the Workspace
-window: Benchmarking and Temporal Disaggregation.
-
-![**Workspace after instaling the plug-in -- a default view**](All_images/Image1_Bench.png)
-
-#### Univariate: Denton, Cholette, Cubic Spline, Grp
-
-To run univariate methods select:
-
-Statistical Methods $\rightarrow$ Benchmarking $\rightarrow$ Denton, Cholette, CubicSpline or Grp
-
-![**Benchmarking tab**](All_images/Image2_Bench.png)
-
-In all cases, a new window is displayed to launch one of the methods
-with the series selected. In the upper left side, drag the low
-frequency series from the Providers window and drop it in **Drop Low-freq series here** 
-and the high frequency series in **Drop High-freq series here**.
-
-In the top right of the screen, select the **Specifications** button to
-set the specifications to apply each method. 
-
-#### Denton
-
-Denton is a benchmarking method that relies on the principle of movement preservation.
-
-See below for a description of the available options on Denton method:
-
-![Denton Specifications](All_images/Image3_Bench.png)
-
-1.  **Type**: Aggregation function (Sum, Average, Last or First). This
-    forces the low-frequency series to match the aggregation function
-    selected of the high frequency series.
-
-2.  **Multiplicative**: if the checkbox is selected, the proportional
-    Denton method is applied. Otherwise, additive Denton is applied.
-
-3.  **Modified Denton**: if the checkbox is selected, the modified
-    Denton method is applied. Otherwise, original Denton is applied. It
-    is recommended to select it; as original Denton perform a special
-    treatment on the first observation.
-
-4.  **Differencing**: Number of regular differences. By default 1.
-
-5.  **Default frequency**: it is the annual frequency of the output data.
-
-#### Cholette {#a-bench-high-low-cholette}
-
-Cholette is a generalized method relying on the principle of movement preservation that encompasses other benchmarking methods. 
-
-See below for a description of the available options on Cholette method:
-
-![Cholette Specifications](All_images/Image4_Bench.png)
-
-1.  **Type**: Aggregation function (Sum, Average, Last or First). This
-    forces the low-frequency series to match the aggregation function
-    selected of the high frequency series.
-
-2.  **Rho**: value between $-1$ and $1$. It is the coefficient of an
-    AR($1$) model that follows the error term. The default value is $1$,
-    equivalent to applying Denton.
-
-3.  **Lambda**: value between $0$ and $1$. It is the adjustment model parameter. 
-    Typical choices include lambda = 1 for proportional benchmarking, lambda = 0 
-    for additive benchmarking, and lambda = 0.5 with rho = 0 for the naive pro-rating 
-    method.
-
-4.  **Bias correction**:  Bias-correction factor (None, Additive, Multiplicative) is 
-expected discrepancy between the benchmarks and the high-frequency preliminary series. 
-It mainly affects out of sample estimates and serves to adjust for expected bias 
-between the benchmarks and the preliminary data.
-
-#### Cubic splines
-
-Cubic splines are piecewise cubic functions that are linked together in a way to guarantee smoothness at data points. 
-
-See below for a description of the available options on Cubic splines method:
-
-![Cubic splines Specifications](All_images/Image_CubicSplines.png)
-
-1.  **Type**: Aggregation function (Sum, Average, Last or First). This
-    forces the low-frequency series to match the aggregation function
-    selected of the high frequency series.
-
-#### Growth rate preservation (GRP)
-
-GRP is a method which explicitly preserves the period-to-period growth rates of the preliminary series. 
-
-See below for a description of the available options on GRP method:
-
-![GRP Specifications](All_images/Image_GRP.png)
-
-1.  **Type**: Aggregation function (Sum, Average, Last or First). This
-    forces the low-frequency series to match the aggregation function
-    selected of the high frequency series.
-    
-2.  **Denton initialization**: Indicates how the starting values for the GRP 
-    optimization procedure are obtained. If selected, the modified Denton PFD 
-    method is used. Otherwise, they are derived from the aggregation constraint. 
-
-3.  **Precision**: A numeric value specifying the convergence tolerance. The default is         1e-12.
-
-4.  **iterations**: An integer giving the maximum number of iterations allowed 
-    in the BFGS algorithm. The default is 500.
-
-In all cases, the output is a graph with
-the original series and the benchmarked series. There is no table with
-the results, but it is very easy to create one from the graph. Select
-the graph and select copy, then paste the values in excel (control-V).
-
-![GRP output](All_images/Image_GRP_graph.png)
-
-### In R with `rjd3bench` {#a-bench-high-low-r} 
-
-Use the [rjd3bench](https://github.com/rjdverse/rjd3bench) package and
-see its documentation pages. Browse its documentation on this [GitHub
-page](https://rjdverse.github.io/rjd3bench/).
-
-To get started and learn more about the different methods, browse the
-[vignette](https://rjdverse.github.io/rjd3bench/articles/rjd3bench.html).
-
-More information on R packages for JDemetra+ and installation procedures
-is provided in [this chapter](#t-r-packs).
-
-#### Denton
-
-To perform Denton method use the function `rjd3bench::denton` documented on this [GitHub
-page](https://rjdverse.github.io/rjd3bench/reference/denton.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::denton(
-  s = NULL,
-  t,
-  d = 1L,
-  mul = TRUE,
-  nfreq = 4L,
-  modified = TRUE,
-  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
-  obsposition = 1L,
-  nbcsts = 0L,
-  nfcsts = 0L
-)
-```
-
-#### Denton for an Atypical Frequency Series
-
-The `rjd3bench::denton_raw` function extends `rjd3bench::denton` by allowing benchmarking for any frequency ratio.
-
-To perform Denton method for an Atypical Frequency Series use the function `rjd3bench::denton_raw` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/denton_raw.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::denton_raw(
-  s = NULL,
-  t,
-  freqratio,
-  d = 1L,
-  mul = TRUE,
-  modified = TRUE,
-  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
-  obsposition = 1L,
-  startoffset = 0L,
-  nbcsts = 0L,
-  nfcsts = 0L
-)
-```
-
-#### Cholette
-
-To perform Cholette method use the function `rjd3bench::cholette` documented on this [GitHub
-page](https://rjdverse.github.io/rjd3bench/reference/cholette.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::cholette(
-  s,
-  t,
-  rho = 1,
-  lambda = 1,
-  bias = c("None", "Additive", "Multiplicative"),
-  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
-  obsposition = 1L
-)
-```
-
-#### Cubic Splines
-
-To perform Cubic Splines method use the function `rjd3bench::cubicspline` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/cubicspline.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::cubicspline(
-  s = NULL,
-  t,
-  nfreq = 4L,
-  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
-  obsposition = 1L
-)
-```
-
-#### GRP
-
-To perform Growth rate preservation method use the function `rjd3bench::grp` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/grp.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::grp(
-  s,
-  t,
-  objective = c("Forward", "Backward", "Symmetric", "Log"),
-  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
-  obsposition = 1L,
-  eps = 1e-12,
-  iter = 500L,
-  dentoninitialization = TRUE
-)
-```
-
-## Reconciliation and multivariate temporal disaggregation {#a-bench-multi}  
-
-While standard benchmarking methods consider one target series at a time, reconciliation techniques aim to restore consistency in a system of time series with regards to both contemporaneous and temporal constraints. Reconciliation techniques are typically needed when the total and its components are estimated independently (the so-called direct approach). 
- 
-### In R with `rjd3bench` {#a-bench-multi-r}
-
-#### Multivariate Cholette
-
-This is a multivariate extension of the Cholette benchmarking method which can be used for the purpose of reconciliation. 
-
-To perform multivariate Cholette method use the function `rjd3bench::multivariatecholette` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/multivariatecholette.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::multivariatecholette(
-  xlist,
-  tcvector = NULL,
-  ccvector = NULL,
-  rho = 0.8,
-  lambda = 0.5
-)
-```
-
-#### Multivariate Chow-Lin and Fernandez
-
-This is a multivariate extension of the Chow-Lin model which performs simultaneous temporal disaggregation of a system of low frequency time series into higher frequency series. When the $\rho = 1$, the random walk method (Fernandez) is implemented.
-
-To perform multivariate Chow-Lin or Fernandez method use the function `rjd3bench::multivariatechowlin` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/multivariatechowlin.html).
-
-```{r, echo = TRUE, eval = FALSE}
-output <- rjd3bench::multivariatechowlin(
-  series,
-  constant = FALSE,
-  trend = FALSE,
-  indicators = NULL,
-  ccseries = NULL,
-  ccdefinition = NULL,
-  freq = 4L,
-  rho = 1,
-  var = c("fromUnivariate", "allEquals", "userDefined"),
-  var.includeCov = FALSE,
-  var.shrinkCov = FALSE,
-  var.matrix = NULL,
-  rescale.variance = FALSE
-)
-```
-
-To get started and learn more about these methods, browse the
-[vignette](https://rjdverse.github.io/rjd3bench/articles/rjd3bench.html).
 
 ## Temporal Disaggregation and Interpolation {#a-bench-tempd}
 
@@ -743,6 +373,414 @@ output <- rjd3bench::adl_disaggregation(
   diffuse = FALSE
 )
 ```
+
+## Benchmarking {#a-bench-high-low}
+ 
+These methods provide a high-frequency series (input series) modified so
+that it fulfils a linear relationship, with another series of low
+frequency (benchmark), both series measure the same target variable. An
+example of the relation to be fulfilled could be that the low frequency
+series (quarterly frequency) coincides with the quarterly sum of the
+high frequency series (monthly frequency).
+ 
+The benchmarking methods available in the benchmarking and temporal
+disaggregation plug-in and in R are: Denton, Cholette, Cubic Splines, and GRP.
+ 
+### Using the plug-in for GUI (version 3.x) {#a-bench-td-plugin}
+ 
+Download the plug-in for GUI as explained [here](#t-plug-ins-bench) and
+install it as detailed [here](#t-plug-ins-inst).
+ 
+Once the plugin is installed, two more options appear in the Workspace
+window: Benchmarking and Temporal Disaggregation.
+ 
+![**Workspace after instaling the plug-in -- a default view**](All_images/Image1_Bench.png)
+
+#### Univariate: Denton, Cholette, Cubic Spline, Grp
+ 
+To run univariate methods select:
+ 
+Statistical Methods $\rightarrow$ Benchmarking $\rightarrow$ Denton, Cholette, CubicSpline or Grp
+ 
+![**Benchmarking tab**](All_images/Image2_Bench.png)
+
+In all cases, a new window is displayed to launch one of the methods
+with the series selected. In the upper left side, drag the low
+frequency series from the Providers window and drop it in **Drop Low-freq series here** 
+and the high frequency series in **Drop High-freq series here**.
+ 
+In the top right of the screen, select the **Specifications** button to
+set the specifications to apply each method.
+
+### Denton
+ 
+Denton is a benchmarking method that relies on the principle of movement preservation.
+See below for a description of the available options on Denton method:
+ 
+![Denton Specifications](All_images/Image3_Bench.png)
+ 
+1.  **Type**: Aggregation function (Sum, Average, Last or First). This
+    forces the low-frequency series to match the aggregation function
+    selected of the high frequency series.
+ 
+2.  **Multiplicative**: if the checkbox is selected, the proportional
+    Denton method is applied. Otherwise, additive Denton is applied.
+ 
+3.  **Modified Denton**: if the checkbox is selected, the modified
+    Denton method is applied. Otherwise, original Denton is applied. It
+    is recommended to select it; as original Denton perform a special
+    treatment on the first observation.
+ 
+4.  **Differencing**: Number of regular differences. By default 1.
+ 
+5.  **Default frequency**: it is the frequency of the output data.
+ 
+#### Cholette {#a-bench-high-low-cholette}
+ 
+Cholette is a generalized method relying on the principle of movement preservation 
+that encompasses other benchmarking methods.
+ 
+See below for a description of the available options on Cholette method:
+ 
+![Cholette Specifications](All_images/Image4_Bench.png)
+ 
+1.  **Type**: Aggregation function (Sum, Average, Last or First). This
+    forces the low-frequency series to match the aggregation function
+    selected of the high frequency series.
+ 
+2.  **Rho**: value between $-1$ and $1$. It is the coefficient of an
+    AR($1$) model that follows the error term. The default value is $1$,
+    equivalent to applying Denton.
+ 
+3.  **Lambda**: value between $0$ and $1$. It is the adjustment model parameter. 
+    Typical choices include lambda = 1 for proportional benchmarking, lambda = 0 
+    for additive benchmarking, and lambda = 0.5 with rho = 0 for the naive pro-rating 
+
+    method.
+ 
+4.  **Bias correction**:  Bias-correction factor (None, Additive, Multiplicative) is 
+expected discrepancy between the benchmarks and the high-frequency preliminary series. 
+It mainly affects out of sample estimates and serves to adjust for expected bias 
+between the benchmarks and the preliminary data.
+ 
+#### Cubic splines
+ 
+Cubic splines are piecewise cubic functions that are linked together in a way to 
+guarantee smoothness at data points.
+See below for a description of the available options on Cubic splines method:
+ 
+![Cubic splines Specifications](All_images/Image_CubicSplines.png)
+ 
+1.  **Type**: Aggregation function (Sum, Average, Last or First). This
+    forces the low-frequency series to match the aggregation function
+    selected of the high frequency series.
+ 
+#### Growth rate preservation (GRP)
+ 
+GRP is a method which explicitly preserves the period-to-period growth rates of 
+the preliminary series.
+ 
+See below for a description of the available options on GRP method:
+ 
+![GRP Specifications](All_images/Image_GRP.png)
+ 
+1.  **Type**: Aggregation function (Sum, Average, Last or First). This
+    forces the low-frequency series to match the aggregation function
+    selected of the high frequency series.
+
+2.  **Denton initialization**: Indicates how the starting values for the GRP 
+    optimization procedure are obtained. If selected, the modified Denton PFD 
+    method is used. Otherwise, they are derived from the aggregation constraint.
+ 
+3.  **Precision**: A numeric value specifying the convergence tolerance. 
+The default is 1e-12.
+ 
+4.  **iterations**: An integer giving the maximum number of iterations allowed 
+    in the BFGS algorithm. The default is 500.
+ 
+In all cases, the output is a graph with
+the original series and the benchmarked series. There is no table with
+the results, but it is very easy to create one from the graph. Select
+the graph and select copy, then paste the values in excel (control-V).
+ 
+![GRP output](All_images/Image_GRP_graph.png)
+ 
+### In R with `rjd3bench` {#a-bench-high-low-r}
+ 
+Use the [rjd3bench](https://github.com/rjdverse/rjd3bench) package and
+see its documentation pages. Browse its documentation on this [GitHub
+page](https://rjdverse.github.io/rjd3bench/).
+ 
+To get started and learn more about the different methods, browse the
+[vignette](https://rjdverse.github.io/rjd3bench/articles/rjd3bench.html).
+ 
+More information on R packages for JDemetra+ and installation procedures
+is provided in [this chapter](#t-r-packs).
+ 
+#### Denton
+ 
+To perform Denton method use the function `rjd3bench::denton` documented on this
+
+[GitHub page](https://rjdverse.github.io/rjd3bench/reference/denton.html).
+ 
+```{r, echo = TRUE, eval = FALSE}
+
+output <- rjd3bench::denton(
+  s = NULL,
+  t,
+  d = 1L,
+  mul = TRUE,
+  nfreq = 4L,
+  modified = TRUE,
+  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
+  obsposition = 1L,
+  nbcsts = 0L,
+  nfcsts = 0L
+)
+
+```
+ 
+#### Denton for an Atypical Frequency Series
+ 
+The `rjd3bench::denton_raw` function extends `rjd3bench::denton` by allowing 
+benchmarking for any frequency ratio.
+To perform Denton method for an Atypical Frequency Series use the function
+
+`rjd3bench::denton_raw` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/denton_raw.html).
+ 
+```{r, echo = TRUE, eval = FALSE}
+
+output <- rjd3bench::denton_raw(
+  s = NULL,
+  t,
+  freqratio,
+  d = 1L,
+  mul = TRUE,
+  modified = TRUE,
+  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
+  obsposition = 1L,
+  startoffset = 0L,
+  nbcsts = 0L,
+  nfcsts = 0L
+)
+
+```
+ 
+#### Cholette
+ 
+To perform Cholette method use the function `rjd3bench::cholette` documented on this 
+[GitHub page](https://rjdverse.github.io/rjd3bench/reference/cholette.html).
+ 
+```{r, echo = TRUE, eval = FALSE}
+
+output <- rjd3bench::cholette(
+  s,
+  t,
+  rho = 1,
+  lambda = 1,
+  bias = c("None", "Additive", "Multiplicative"),
+  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
+  obsposition = 1L
+)
+
+```
+ 
+#### Cubic Splines
+ 
+To perform Cubic Splines method use the function `rjd3bench::cubicspline` documented
+on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/cubicspline.html).
+ 
+```{r, echo = TRUE, eval = FALSE}
+
+output <- rjd3bench::cubicspline(
+  s = NULL,
+  t,
+  nfreq = 4L,
+  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
+  obsposition = 1L
+)
+
+```
+ 
+#### GRP
+ 
+To perform Growth rate preservation method use the function `rjd3bench::grp` documented 
+on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/grp.html).
+ 
+```{r, echo = TRUE, eval = FALSE}
+
+output <- rjd3bench::grp(
+  s,
+  t,
+  objective = c("Forward", "Backward", "Symmetric", "Log"),
+  conversion = c("Sum", "Average", "Last", "First", "UserDefined"),
+  obsposition = 1L,
+  eps = 1e-12,
+  iter = 500L,
+  dentoninitialization = TRUE
+)
+
+```
+ 
+#### Benchmarking seasonally adjusted data
+ 
+In seasonal adjustment, benchmarking is the procedure that ensures the consistency 
+over the year between adjusted and non-seasonally adjusted data. The goal here is 
+to enforce identical annual totals on the seasonally adjusted series as on the original 
+or calendar adjusted series. It should be noted that the 
+[ESS Guidelines on Seasonal Adjustment (2024)](https://ec.europa.eu/eurostat/product?code=KS-GQ-24-012), 
+do not recommend benchmarking as it introduces bias in the seasonally adjusted data. 
+The [U.S. Census Bureau (2011)](http://www.cchhood.com/winx12/x12adocV03.pdf) also points
+out that "*forcing the seasonal adjustment totals to be the same as the original series annual totals can degrade the quality of the seasonal adjustment, especially when the seasonal pattern is undergoing change. It is not natural if trading day adjustment is performed because the aggregate trading day effect over a year is variable and moderately different from zero*. 
+Nevertheless, some users may need the annual totals of the seasonally adjusted 
+series to match the annual totals of the original, non-seasonally adjusted series.
+
+In benchmarking seasonally adjusted data, we start with two high-frequency series: 
+the original or calendar-adjusted series and the seasonally adjusted series. The 
+benchmark series represents the annual totals of the original or calendar-adjusted 
+series, while the indicator series is the observed seasonally adjusted series. The 
+benchmarked series of interest is the unobserved modified seasonally adjusted series. 
+The objective of benchmarking is to estimate this benchmarked series so that its 
+annual totals match those of the corresponding original or calendar-adjusted series.
+ 
+### Using the GUI (version 3.x) {#a-bench-sa-gui}
+ 
+When running a seasonal adjustment process with the pre-defined 
+specifications the benchmarking functionality
+is not applied by default following the *ESS Guidelines on Seasonal Adjustment (2024)* recommendations. It means that once the user has
+seasonally adjusted the series with a pre-defined specification the
+*Benchmarking* node is empty. To execute benchmarking click on the
+*Specifications* button and activate the checkbox in the
+*Benchmarking* section.
+ 
+![**Benchmarking option -- a default view**](All_images/UDimage1.png)
+ 
+Four parameters can be set here. *Target* specifies the target
+variable for the benchmarking procedure. It can be either the
+*Original* (the raw time series) or the *Calendar Adjusted* (the
+time series adjusted for calendar effects). *Use forecasts* indicates if 
+the forecasts of the seasonally adjusted series and of the target variable 
+(target) are used in the benchmarking computation so that the benchmarking 
+constrain is also applied to the forecasting period. JDemetra+ implements the 
+Cholette method, a generalized benchmarking approach 
+based on the principle of movement preservation. *Rho* is a value of the
+AR(1) parameter (set between 0 and 1). By default it is set to 1.
+*Lambda* is a parameter that relates to the weights in the
+regression equation (typically set to 0, 0.5 or 1). The default value is 1. The Cholette method
+encompasses several other benchmarking methods as special cases, including the Denton
+method in its additive first-difference (AFD; Lambda=0, Rho=1) and proportional
+first-difference (PFD; Lambda=1, Rho=1) variants, as well as the naive-rating 
+method (Lambda=0.5, Rho=0).
+ 
+To launch the benchmarking procedure click on the **Apply** button.
+The results are displayed in four panels. The top-left one compares
+the seasonally adjusted series with the
+benchmarked seasonally adjusted series. The
+bottom-left panel highlights the differences between these two
+results. The outcomes are also presented in a table in the top-right
+panel. The relevant statistics concerning relative differences are
+presented in the bottom-right panel.
+ 
+![**The results of the benchmarking procedure**](All_images/UDimage2.png)
+ 
+Both pictures and the table can be copied the usual way.
+ 
+![**Options for benchmarking results**](All_images/UDimage3.png)
+ 
+To export the result of the benchmarking procedure
+(*benchmarking.result*) and the target data (*benchmarking.target*)
+one needs to execute the seasonal adjustment with benchmarking.
+ 
+![**The *SAProcessing* menu**](All_images/UG_SSA_image28.png)
+ 
+Expand the "+" menu and choose an appropriate data format (here
+Excel has been chosen). It is possible to save the results in `.txt`,
+`.xls`, `.csv`, and `.csv` matrix formats. Note that the available content
+of the output depends on the output type.
+<!-- link to add ? -->
+ 
+![**Exporting data to an Excel file**](All_images/UG_SSA_image29.png)
+ 
+Chose the output items that refer to the results from the
+benchmarking procedure, move them to the window on the right and
+click **OK**.
+ 
+![**Exporting the results of the benchmarking procedure**](All_images/UDimage4.png)
+ 
+### In R with `rjd3x13` and `rjd3tramoseats` {#a-bench-sa-r}
+ 
+When performing seasonal adjustment with `rjd3x13` and `rjd3tramoseats`,
+the current (or default) specification has to be customized using the
+function `rjd3toolkit::set_benchmarking` documented on this [GitHub
+page](https://rjdverse.github.io/rjd3toolkit/reference/set_benchmarking.html).
+ 
+```{r, echo=TRUE, eval=FALSE}
+
+init_spec <- rjd3x13::x13_spec("rsa5c")
+new_spec <- set_benchmarking(
+    x = init_spec,
+    enabled = NA,
+    target = c(NA, "CalendarAdjusted", "Original"),
+    rho = NA,
+    lambda = NA,
+    forecast = NA,
+    bias = c("None", "Additive", "Multiplicative")
+)
+
+```
+ 
+More information on R packages for JDemetra+ and installation procedures
+is provided in [this chapter](#t-r-packs).
+
+## Reconciliation and multivariate temporal disaggregation {#a-bench-multi}  
+
+While standard benchmarking methods consider one target series at a time, reconciliation techniques aim to restore consistency in a system of time series with regards to both contemporaneous and temporal constraints. Reconciliation techniques are typically needed when the total and its components are estimated independently (the so-called direct approach). 
+ 
+### In R with `rjd3bench` {#a-bench-multi-r}
+
+#### Multivariate Cholette
+
+This is a multivariate extension of the Cholette benchmarking method which can be used for the purpose of reconciliation. 
+
+To perform multivariate Cholette method use the function `rjd3bench::multivariatecholette` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/multivariatecholette.html).
+
+```{r, echo = TRUE, eval = FALSE}
+output <- rjd3bench::multivariatecholette(
+  xlist,
+  tcvector = NULL,
+  ccvector = NULL,
+  rho = 0.8,
+  lambda = 0.5
+)
+```
+
+#### Multivariate Chow-Lin and Fernandez
+
+This is a multivariate extension of the Chow-Lin model which performs simultaneous temporal disaggregation of a system of low frequency time series into higher frequency series. When the $\rho = 1$, the random walk method (Fernandez) is implemented.
+
+To perform multivariate Chow-Lin or Fernandez method use the function `rjd3bench::multivariatechowlin` documented on this [GitHub page](https://rjdverse.github.io/rjd3bench/reference/multivariatechowlin.html).
+
+```{r, echo = TRUE, eval = FALSE}
+output <- rjd3bench::multivariatechowlin(
+  series,
+  constant = FALSE,
+  trend = FALSE,
+  indicators = NULL,
+  ccseries = NULL,
+  ccdefinition = NULL,
+  freq = 4L,
+  rho = 1,
+  var = c("fromUnivariate", "allEquals", "userDefined"),
+  var.includeCov = FALSE,
+  var.shrinkCov = FALSE,
+  var.matrix = NULL,
+  rescale.variance = FALSE
+)
+```
+
+To get started and learn more about these methods, browse the
+[vignette](https://rjdverse.github.io/rjd3bench/articles/rjd3bench.html).
+
 
 
 ## Calendarization {#a-calendarization}
