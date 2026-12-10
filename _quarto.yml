@@ -77,7 +77,7 @@ book:
           city: Ljubljana
           url: "https://www.stat.si/"
       role: "Collaborator"
-  date: "11/27/2026"
+  date: "12/10/2026"
   page-navigation: true
   chapters:
     - index.qmd

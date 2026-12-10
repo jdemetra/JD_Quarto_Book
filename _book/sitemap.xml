@@ -2,178 +2,162 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://doc.jdemetra.org/index.html</loc>
-    <lastmod>2026-11-30T14:35:32.456Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.691Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/G-how-to-use-this-book.html</loc>
-    <lastmod>2026-11-30T14:35:32.470Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.712Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/G-news-v3-vs-v2.html</loc>
-    <lastmod>2026-11-30T14:35:32.498Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.741Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/G-jd-history.html</loc>
-    <lastmod>2026-11-30T14:35:32.515Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.757Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/P_Algorithms.html</loc>
-    <lastmod>2026-11-30T14:35:32.528Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.776Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-RegArima-Tramo-Modelling-Overview.html</loc>
-    <lastmod>2026-11-30T14:35:32.543Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.780Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-overview.html</loc>
-    <lastmod>2026-11-30T14:35:32.556Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.815Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-pre-treatment.html</loc>
-<<<<<<< HEAD
-    <lastmod>2026-11-30T14:35:32.617Z</lastmod>
-=======
-    <lastmod>2026-12-07T09:06:24.839Z</lastmod>
->>>>>>> 04c91c1524515082a8de06f062a1e9fe21d6c73e
+    <lastmod>2026-12-10T06:57:32.872Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-X11-decomposition.html</loc>
-    <lastmod>2026-11-30T14:37:25.227Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.912Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-seats-decomposition.html</loc>
-    <lastmod>2026-11-30T14:35:32.694Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.946Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-rev-policies.html</loc>
-    <lastmod>2026-11-30T14:35:32.710Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.963Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-hf.html</loc>
-    <lastmod>2026-11-30T14:35:32.759Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.987Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-x12.html</loc>
-    <lastmod>2026-11-30T14:35:32.771Z</lastmod>
+    <lastmod>2026-12-10T06:57:32.987Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-stl-decomposition.html</loc>
-    <lastmod>2026-11-30T14:35:32.790Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.011Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-sa-bsm.html</loc>
-    <lastmod>2026-11-30T14:35:32.800Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.020Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-outlier-detection.html</loc>
-    <lastmod>2026-11-30T14:35:32.831Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.049Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-calendar-correction.html</loc>
-    <lastmod>2026-11-30T14:35:32.886Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.097Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-benchmarking.html</loc>
-<<<<<<< HEAD
-    <lastmod>2026-11-30T14:35:32.944Z</lastmod>
-=======
-    <lastmod>2026-12-07T09:26:21.903Z</lastmod>
->>>>>>> 04c91c1524515082a8de06f062a1e9fe21d6c73e
+    <lastmod>2026-12-10T06:58:11.685Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-trend-cycle-estimation.html</loc>
-    <lastmod>2026-11-30T14:35:32.957Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.171Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-revision-analysis.html</loc>
-    <lastmod>2026-11-30T14:35:32.979Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.184Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/A-nowcasting.html</loc>
-    <lastmod>2026-11-30T14:35:32.989Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.186Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/P_Tools.html</loc>
-    <lastmod>2026-11-30T14:35:33.001Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.200Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-GUI-Overview.html</loc>
-    <lastmod>2026-11-30T14:35:33.138Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.254Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-GUI-Data-Viz-TS-Tools.html</loc>
-    <lastmod>2026-11-30T14:35:33.165Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.275Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-GUI-SA-Modelling-Features.html</loc>
-    <lastmod>2026-11-30T14:35:33.196Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.294Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-GUI-Output.html</loc>
-    <lastmod>2026-11-30T14:35:33.221Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.303Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-plug-ins.html</loc>
-<<<<<<< HEAD
-    <lastmod>2026-11-30T14:35:33.249Z</lastmod>
-=======
-    <lastmod>2026-12-07T09:06:24.917Z</lastmod>
->>>>>>> 04c91c1524515082a8de06f062a1e9fe21d6c73e
+    <lastmod>2026-12-10T06:57:33.331Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-Production-tools-cruncher-QR.html</loc>
-    <lastmod>2026-11-30T14:35:33.311Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.420Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/T-r-packages.html</loc>
-    <lastmod>2026-11-30T14:35:33.335Z</lastmod>
-  </url>
-  <url>
-    <loc>https://doc.jdemetra.org/P-Output.html</loc>
-    <lastmod>2026-11-30T14:35:33.350Z</lastmod>
-  </url>
-  <url>
-    <loc>https://doc.jdemetra.org/O-X13-ARIMA-Output.html</loc>
-    <lastmod>2026-11-30T14:35:50.288Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.449Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/P_Methods.html</loc>
-    <lastmod>2026-11-30T14:35:33.412Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.471Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-spectral-analysis.html</loc>
-    <lastmod>2026-11-30T14:35:33.457Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.509Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-reg-arima-modelling.html</loc>
-    <lastmod>2026-11-30T14:35:33.473Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.522Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-X11-decomposition.html</loc>
-    <lastmod>2026-11-30T14:38:34.521Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.555Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-SEATS-decomposition.html</loc>
-    <lastmod>2026-11-30T14:35:33.576Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.636Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-sa-hf.html</loc>
-    <lastmod>2026-11-30T14:35:33.621Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.664Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-tests.html</loc>
-    <lastmod>2026-11-30T14:35:33.647Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.696Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-STL-decomposition.html</loc>
-    <lastmod>2026-11-30T14:35:33.665Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.712Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-Temp-Disagg-Bench.html</loc>
-    <lastmod>2026-11-30T14:35:33.696Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.731Z</lastmod>
   </url>
   <url>
     <loc>https://doc.jdemetra.org/M-revision-analysis.html</loc>
-    <lastmod>2026-11-30T14:35:33.709Z</lastmod>
+    <lastmod>2026-12-10T06:57:33.756Z</lastmod>
+  </url>
+  <url>
+    <loc>https://doc.jdemetra.org/JDemetra+-documentation.pdf</loc>
+    <lastmod>2026-12-10T06:57:30.607Z</lastmod>
   </url>
 </urlset>
